@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Immediate DOPE Checklist Reference</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Palette Name: Clinical Precision (Used for consistency) -->
+    <!-- 
+        Primary: Slate 900 (#0f172a)
+        Secondary: Blue 600 (#2563eb)
+        Accent: Red 500 (#ef4444)
+        Background: Slate 50 (#f8fafc)
+    -->
+
+    <style>
+        /* Diagram Utilities (No SVG) */
+        .step-circle {
+            width: 3rem;
+            height: 3rem;
+            border-radius: 9999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+            flex-shrink: 0;
+            z-index: 10;
+        }
+
+        .flow-line {
+            width: 4px;
+            background-color: #3b82f6; /* Blue 500 */
+            margin: 0 auto;
+            height: 3rem;
+            position: relative;
+        }
+
+        .dope-card {
+            background-color: white;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+            padding: 1.5rem;
+        }
+
+        .dope-section {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased">
+
+    <!-- HEADER -->
+    <header class="bg-slate-900 text-white py-8 px-4 shadow-lg mb-8">
+        <div class="max-w-4xl mx-auto text-center">
+            <h1 class="text-3xl md:text-5xl font-extrabold mb-2 tracking-tight">
+                IMMEDIATE <span class="text-red-500">DOPE</span> CHECKLIST
+            </h1>
+            <p class="text-lg font-light text-slate-300">
+                Post-Intubation Desaturation Rapid Assessment
+            </p>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
+
+        <div class="bg-white p-8 rounded-xl shadow-xl border border-slate-200">
+            <p class="text-center text-slate-600 mb-6 font-semibold">
+                Sequential Protocol for SpO₂ &lt; 90%
+            </p>
+            
+            <div class="grid grid-cols-1">
+                
+                <!-- STEP 1 -->
+                <div class="dope-section">
+                    <div class="step-circle bg-red-500">1</div>
+                    <div class="dope-card w-full border-l-4 border-red-500">
+                        <h3 class="text-xl font-bold text-slate-900">Alert & Oxygenate</h3>
+                        <p class="text-slate-700 mt-1">
+                            Immediately call for help ("The patient has desaturated!"). Confirm 100% O₂ supply and maximize gas flow.
+                        </p>
+                        <p class="text-xs text-slate-500 mt-2 italic">Goal: Initiate Crisis Response</p>
+                    </div>
+                </div>
+
+                <div class="flow-line"></div>
+
+                <!-- STEP 2 (CRITICAL THRESHOLD) -->
+                <div class="dope-section">
+                    <div class="step-circle bg-blue-600">2</div>
+                    <div class="dope-card w-full border-l-4 border-blue-600">
+                        <h3 class="text-xl font-bold text-slate-900">Confirm Airway & Ventilate (Bypass the Ventilator)</h3>
+                        <p class="text-slate-700 mt-1">
+                            **Disconnect** the patient from the ventilator circuit. **Hand ventilate with a BVM** (PEEP valve encouraged).
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flow-line h-8"></div>
+                
+                <!-- DECISION POINT -->
+                <div class="max-w-xs mx-auto text-center mb-6">
+                    <div class="bg-yellow-100 border-2 border-yellow-500 p-3 rounded-lg font-bold text-slate-800 shadow-sm">
+                        Chest Rise Status?
+                    </div>
+                </div>
+
+                <div class="flow-line h-8"></div>
+
+                <!-- D & O FLOW (Poor Chest Rise) -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    
+                    <!-- LEFT PATH: D & O (Tube/Patient Issues - Assuming Poor Chest Rise) -->
+                    <div class="space-y-6">
+                        <div class="text-center font-bold text-red-600 text-lg">POOR CHEST RISE &rarr; Patient/Tube Issue</div>
+
+                        <!-- STEP 3: D -->
+                        <div class="dope-section">
+                            <div class="step-circle bg-slate-700">3</div>
+                            <div class="dope-card w-full border-l-4 border-slate-700">
+                                <h4 class="font-bold text-slate-900">D - Displacement</h4>
+                                <p class="text-slate-700 text-sm">Check tube depth and security. Look for bilateral chest rise. **Use bronchoscopy for definitive confirmation.** Rule out bronchial or esophageal intubation.</p>
+                            </div>
+                        </div>
+
+                        <div class="flow-line bg-slate-700"></div>
+                        
+                        <!-- STEP 4: O -->
+                        <div class="dope-section">
+                            <div class="step-circle bg-slate-700">4</div>
+                            <div class="dope-card w-full border-l-4 border-slate-700">
+                                <h4 class="font-bold text-slate-900">O - Obstruction</h4>
+                                <p class="text-slate-700 text-sm">Pass a suction catheter. Clear mucous plugging. If high resistance, suspect tube kinking or bronchospasm.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- RIGHT PATH: P/E (System/Equipment Issues - Assuming Improved Chest Rise) -->
+                    <div class="space-y-6">
+                        <div class="text-center font-bold text-blue-600 text-lg">IMPROVED CHEST RISE &rarr; Equipment Issue</div>
+
+                        <!-- Placeholder to vertically align Step 5 with the overall flow -->
+                        <div class="h-32"></div>
+
+                        <!-- STEP 5: P/E -->
+                        <div class="dope-section">
+                            <div class="step-circle bg-blue-600">5</div>
+                            <div class="dope-card w-full border-l-4 border-blue-600">
+                                <h4 class="font-bold text-slate-900">P/E - Pneumothorax & Equipment</h4>
+                                <p class="text-slate-700 text-sm">
+                                    **Pneumothorax (P):** Auscultate, check POCUS. **Equipment/Settings (E):** Check ventilator settings (PEEP, I:E ratio) and circuit for leaks.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FOOTER -->
+        <footer class="mt-8 text-center text-slate-500 text-sm">
+            <p>&copy; Translational Simulation Initiative &bull; For Clinical Reference Only</p>
+        </footer>
+
+    </main>
+</body>
+</html>
